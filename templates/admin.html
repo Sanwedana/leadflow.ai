@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFlow AI | Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>LeadFlow AI</h1>
+        <p>Admin Dashboard</p>
+        <a href="/">Back to Home</a>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Captured Leads</h2>
+
+            <p>Total leads: {{ leads|length }}</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Query</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for lead in leads %}
+                        <tr>
+                            <td>{{ lead[0] }}</td>
+                            <td>{{ lead[1] }}</td>
+                            <td>{{ lead[2] }}</td>
+                            <td>{{ lead[3] }}</td>
+                            <td>{{ lead[4] }}</td>
+                            <td>{{ lead[5] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">No leads have been captured yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow AI</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LeadFlow AI</h1>
+      <p>Intelligent Business Automation Assistant</p>
+      <a href="/admin">Admin Dashboard</a>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>AI Business Assistant</h2>
+        <div id="chat-box"></div>
+        <input id="chat-input" placeholder="Ask a business question..." />
+        <button onclick="sendMessage()">Ask AI</button>
+      </section>
+
+      <section class="panel">
+        <h2>Become a Lead</h2>
+        <form id="lead-form">
+          <input name="name" placeholder="Your name" required />
+          <input name="email" type="email" placeholder="Your email" required />
+          <input name="phone" placeholder="Phone number" />
+          <textarea name="query" placeholder="How can we help?"></textarea>
+          <button type="submit">Submit Details</button>
+        </form>
+        <p id="form-message"></p>
+      </section>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>
