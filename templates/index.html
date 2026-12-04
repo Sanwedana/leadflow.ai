@@ -3,37 +3,113 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LeadFlow AI</title>
-    <link rel="stylesheet" href="/static/css/style.css" />
+    <meta name="theme-color" content="#17213c" />
+    <meta name="description" content="Turn customer conversations into organized leads with LeadFlow AI." />
+    <title>LeadFlow AI | Business Automation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   </head>
   <body>
-    <header>
-      <h1>LeadFlow AI</h1>
-      <p>Intelligent Business Automation Assistant</p>
-      <a href="/admin">Admin Dashboard</a>
-    </header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('home') }}">LeadFlow<span>AI.</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#assistant">AI assistant</a>
+        <a href="#contact">Contact</a>
+        <a href="{{ url_for('login') }}" class="nav-button">Admin login</a>
+      </div>
+    </nav>
 
     <main>
-      <section class="panel">
-        <h2>AI Business Assistant</h2>
-        <div id="chat-box"></div>
-        <input id="chat-input" placeholder="Ask a business question..." />
-        <button onclick="sendMessage()">Ask AI</button>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">INTELLIGENT BUSINESS AUTOMATION</span>
+          <h1>Turn conversations into <span>customers.</span></h1>
+          <p>Meet your AI-powered business assistant. Answer enquiries, capture leads and organize potential customers from one platform.</p>
+          <a href="#assistant" class="primary-button">Try the AI assistant <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-card">
+          <div class="card-top">
+            <span class="online-dot" aria-hidden="true"></span>
+            LeadFlow AI assistant
+            <span class="small-tag">READY TO HELP</span>
+          </div>
+          <div class="chat-preview" aria-label="Example conversation">
+            <p class="bot-message">Hello! How can I help your business today?</p>
+            <p class="user-message">I want to automate my business.</p>
+            <p class="bot-message">Let’s explore the workflows that could save your team time.</p>
+          </div>
+          <p class="preview-footer">Helpful answers, organized enquiries</p>
+        </div>
       </section>
 
-      <section class="panel">
-        <h2>Become a Lead</h2>
-        <form id="lead-form">
-          <input name="name" placeholder="Your name" required />
-          <input name="email" type="email" placeholder="Your email" required />
-          <input name="phone" placeholder="Phone number" />
-          <textarea name="query" placeholder="How can we help?"></textarea>
-          <button type="submit">Submit Details</button>
-        </form>
-        <p id="form-message"></p>
+      <section class="features" id="features">
+        <div class="section-heading">
+          <span class="eyebrow">WHAT WE OFFER</span>
+          <h2>Everything your business needs</h2>
+          <p>One platform to manage customer enquiries intelligently.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3>AI assistant</h3>
+            <p>Answer business questions with LeadFlow AI, powered by NVIDIA.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">↗</div>
+            <h3>Lead capture</h3>
+            <p>Collect and organize customer enquiries in one place.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◈</div>
+            <h3>Smart prioritization</h3>
+            <p>Automatically classify enquiries by their buying priority.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace" id="assistant">
+        <div class="section-heading">
+          <span class="eyebrow">MEET YOUR AI ASSISTANT</span>
+          <h2>Have a question? Let’s talk.</h2>
+        </div>
+        <div class="workspace-grid">
+          <section class="app-card" aria-labelledby="chat-title">
+            <h3 id="chat-title">Chat with LeadFlow AI</h3>
+            <div id="chat-box" class="chat-box" aria-live="polite" aria-label="Chat messages">
+              <p class="bot-message">Hi! Ask me anything about business automation.</p>
+            </div>
+            <form id="chat-form" class="chat-controls">
+              <label class="visually-hidden" for="chat-input">Your question</label>
+              <input id="chat-input" name="message" placeholder="Type your question..." autocomplete="off" required />
+              <button class="primary-button" type="submit">Send</button>
+            </form>
+          </section>
+
+          <section class="app-card" id="contact" aria-labelledby="contact-title">
+            <h3 id="contact-title">Let’s connect</h3>
+            <p>Tell us a little about what you need.</p>
+            <form id="lead-form">
+              <label for="lead-name">Your name</label>
+              <input id="lead-name" name="name" placeholder="Enter your name" autocomplete="name" required />
+              <label for="lead-email">Email address</label>
+              <input id="lead-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+              <label for="lead-phone">Phone number</label>
+              <input id="lead-phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel" />
+              <label for="lead-query">Your enquiry</label>
+              <textarea id="lead-query" name="query" placeholder="How can we help?"></textarea>
+              <button type="submit" class="primary-button full-button">Submit enquiry <span aria-hidden="true">→</span></button>
+            </form>
+            <p id="form-message" aria-live="polite" role="status"></p>
+          </section>
+        </div>
       </section>
     </main>
 
-    <script src="/static/js/script.js"></script>
+    <footer>
+      <a class="brand" href="{{ url_for('home') }}">LeadFlow<span>AI.</span></a>
+      <p>Intelligent conversations. Smarter business workflows.</p>
+      <p>© 2026 LeadFlow AI. Demo project.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
   </body>
 </html>

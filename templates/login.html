@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin login | LeadFlow AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <a class="brand" href="{{ url_for('home') }}">LeadFlow<span>AI.</span></a>
+      <h1>Welcome back</h1>
+      <p>Sign in to access your admin workspace.</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+          <p class="error-message" role="alert">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}" />
+        <label for="username">Username</label>
+        <input id="username" name="username" required autocomplete="username" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" />
+        <button class="primary-button full-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <a class="back-link" href="{{ url_for('home') }}">← Back to website</a>
+    </main>
+  </body>
+</html>

@@ -1,59 +1,86 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LeadFlow AI | Admin Dashboard</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow AI | Admin dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('home') }}">LeadFlow<span>AI.</span></a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <a class="side-link active" href="{{ url_for('admin') }}">▦ Overview</a>
+      <a class="side-link" href="#leads">♧ Lead management</a>
+      <a class="side-link" href="{{ url_for('home') }}">↗ Public website</a>
+      <div class="sidebar-bottom">
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <button class="side-link signout-button" type="submit">⇥ Sign out</button>
+        </form>
+      </div>
+    </aside>
 
-    <header>
-        <h1>LeadFlow AI</h1>
-        <p>Admin Dashboard</p>
-        <a href="/">Back to Home</a>
-    </header>
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <span class="eyebrow">OVERVIEW</span>
+          <h1>Dashboard</h1>
+          <p>Monitor your business enquiries and lead activity.</p>
+        </div>
+        <a href="{{ url_for('home') }}" class="secondary-button">View website ↗</a>
+      </header>
 
-    <main>
-        <section class="panel">
-            <h2>Captured Leads</h2>
+      <section class="stats-grid" aria-label="Lead statistics">
+        <article class="stat-card"><p>Total leads</p><h2>{{ stats.total }}</h2><span>All captured enquiries</span></article>
+        <article class="stat-card"><p>New this week</p><h2>{{ stats.new }}</h2><span>Received in the last seven days</span></article>
+        <article class="stat-card"><p>Hot leads</p><h2>{{ stats.hot }}</h2><span>High priority enquiries</span></article>
+        <article class="stat-card"><p>Warm leads</p><h2>{{ stats.warm }}</h2><span>Potential opportunities</span></article>
+        <article class="stat-card"><p>Cold leads</p><h2>{{ stats.cold }}</h2><span>Early-stage interest</span></article>
+      </section>
 
-            <p>Total leads: {{ leads|length }}</p>
+      <section class="dashboard-grid" aria-label="Lead analytics">
+        <article class="dashboard-card">
+          <h3>Lead activity</h3>
+          <p>Enquiries received over the last seven days</p>
+          <div class="chart-container"><canvas id="activityChart" aria-label="Daily lead submissions"></canvas></div>
+        </article>
+        <article class="dashboard-card">
+          <h3>Lead distribution</h3>
+          <p>Classification of captured enquiries</p>
+          <div class="chart-container"><canvas id="leadChart" aria-label="Hot, warm and cold lead counts"></canvas></div>
+        </article>
+      </section>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Query</th>
-                            <th>Date</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        {% for lead in leads %}
-                        <tr>
-                            <td>{{ lead[0] }}</td>
-                            <td>{{ lead[1] }}</td>
-                            <td>{{ lead[2] }}</td>
-                            <td>{{ lead[3] }}</td>
-                            <td>{{ lead[4] }}</td>
-                            <td>{{ lead[5] }}</td>
-                        </tr>
-                        {% else %}
-                        <tr>
-                            <td colspan="6">No leads have been captured yet.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
+      <section class="dashboard-card leads-section" id="leads">
+        <div class="table-heading">
+          <div><h3>Recent leads</h3><p>Customer enquiries captured by LeadFlow AI</p></div>
+          <span class="total-label">{{ stats.total }} records</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Enquiry</th><th>Priority</th><th>Created</th></tr></thead>
+            <tbody>
+              {% for lead in leads %}
+              <tr>
+                <td>{{ lead["name"] }}</td>
+                <td>{{ lead["email"] }}</td>
+                <td>{{ lead["phone"] or "—" }}</td>
+                <td class="enquiry-cell">{{ lead["query"] or "—" }}</td>
+                <td><span class="status {{ lead['lead_status']|lower }}">{{ lead["lead_status"] }}</span></td>
+                <td>{{ lead["created_at"] }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="6" class="empty-state">No leads have been captured yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
-</body>
+    <script id="dashboard-data" type="application/json">{{ stats|tojson }}</script>
+  </body>
 </html>

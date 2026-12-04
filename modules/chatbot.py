@@ -11,7 +11,7 @@ def get_ai_response(question):
             return "NVIDIA_API_KEY is missing. Add it to your .env file and restart the app."
 
         client = OpenAI(
-            api_key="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",
+            api_key=api_key,
             base_url="https://integrate.api.nvidia.com/v1"
         )
 
