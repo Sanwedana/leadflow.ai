@@ -81,6 +81,8 @@ Set these environment variables in the hosting provider's secret settings:
 - `FLASK_DEBUG=false`
 - `SESSION_COOKIE_SECURE=true` when the app is served over HTTPS
 
+For Render, use `pip install -r requirements.txt` as the build command and `gunicorn app:app` as the start command.
+
 Never commit `.env` or include secret values in this README. Use a long, unique admin password for any public deployment. If an API key was ever placed in source code, revoke it and create a replacement.
 
 The lead database needs persistent storage. Hosting platforms with ephemeral filesystems can discard SQLite data after a restart or redeploy; attach a persistent disk or use a managed database. Chart.js loads from a CDN, so charts require network access from the browser.
