@@ -1,84 +1,47 @@
 # LeadFlow AI
 
-LeadFlow AI is a small Flask application for capturing business enquiries, answering visitor questions with NVIDIA's API, and reviewing leads in a password-protected dashboard.
+**Live app:** _Add your deployment URL here._
+
+LeadFlow AI captures business enquiries, answers visitor questions with NVIDIA's API, and organizes leads in a password-protected dashboard.
 
 ## Features
 
-- Public landing page with an AI chat assistant and enquiry form.
-- NVIDIA chat completions through its OpenAI-compatible API.
-- SQLite lead storage with automatic Hot, Warm, or Cold prioritization.
-- Admin sign-in with session-based access control and CSRF checks for sign-in and sign-out.
+- AI chat assistant powered by NVIDIA.
+- Public enquiry form backed by SQLite.
+- Automatic Hot, Warm, or Cold lead prioritization.
+- Admin sign-in with session checks and CSRF protection for sign-in and sign-out.
 - Dashboard totals, seven-day activity, lead distribution charts, and a recent-leads table.
 
-### Lead priority rules
+## Lead priority rules
 
-Classification is rule based so it is predictable and easy to explain:
+Classification uses simple wording rules:
 
-- **Hot:** the enquiry mentions urgency, a quotation or quote, pricing, a purchase, a demo, or readiness to proceed.
-- **Cold:** the enquiry explicitly signals low or delayed intent, such as `just browsing`, `no rush`, or `maybe later`.
-- **Warm:** enquiries that do not match either group.
+- **Hot:** mentions urgency, a quote or quotation, pricing, a purchase, a demo, or readiness to proceed.
+- **Cold:** explicitly signals low or delayed intent, such as `just browsing`, `no rush`, or `maybe later`.
+- **Warm:** does not match either group.
 
-## Project layout
+## Project structure
 
 ```text
 LeadFlow/
-├── app.py                 # Flask routes, login, and session checks
-├── database.py            # SQLite storage, lead classification, dashboard stats
-├── leads.db               # Local SQLite data file (created automatically)
-├── modules/
-│   └── chatbot.py         # NVIDIA API client
-├── templates/
-│   ├── index.html         # Public landing page
-│   ├── login.html         # Admin login
-│   └── admin.html         # Protected dashboard
-├── static/
-│   ├── css/style.css
-│   └── js/
-│       ├── script.js
-│       └── dashboard.js
-├── test_ai.py
-├── test_database.py
-└── requirements.txt
+|-- app.py                 # Flask routes and admin authentication
+|-- database.py            # SQLite storage, classification, and dashboard stats
+|-- leads.db               # SQLite data file
+|-- modules/
+|   `-- chatbot.py         # NVIDIA API client
+|-- templates/
+|   |-- index.html         # Public landing page
+|   |-- login.html         # Admin login
+|   `-- admin.html         # Protected dashboard
+|-- static/
+|   |-- css/style.css
+|   `-- js/
+|       |-- script.js
+|       `-- dashboard.js
+|-- test_ai.py
+|-- test_database.py
+`-- requirements.txt
 ```
-
-## Run locally
-
-Use Python 3.10 or newer.
-
-1. Create and activate a virtual environment:
-
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
-
-2. Install the dependencies:
-
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
-
-3. Create a `.env` file in the project root. Keep your real values private:
-
-   ```dotenv
-   NVIDIA_API_KEY=your_nvidia_api_key
-   NVIDIA_MODEL=openai/gpt-oss-20b
-   FLASK_SECRET_KEY=generate_a_long_random_secret
-   ADMIN_USERNAME=admin
-   ADMIN_PASSWORD=choose_a_strong_password
-   ```
-
-   The app requires all three Flask/admin settings. `.env` is excluded by `.gitignore`; do not commit it or paste its values into issues or screenshots. Use a strong admin password anywhere other people can reach the app.
-
-4. Start the app:
-
-   ```powershell
-   python app.py
-   ```
-
-5. Open <http://127.0.0.1:5000>. Use the admin credentials configured in `.env` to sign in at `/login`.
-
-The app creates `leads.db` on startup and adds the lead-status column to an older database without deleting its rows. Keep a backup before making manual database changes. `test_database.py` inserts a sample lead into the configured database; run it only when you want that record added.
 
 ## Routes
 
@@ -106,8 +69,20 @@ flowchart LR
     Flask -->|Dashboard data| Admin
 ```
 
-## Deployment notes
+## Deployment configuration
 
-The project is currently configured for local Flask development. Before exposing it publicly, set `FLASK_DEBUG=false`, use a strong unique `FLASK_SECRET_KEY` and admin password, and provide the environment variables through the hosting provider's secret settings. The dashboard chart library is loaded from a CDN, so charts require network access. A local SQLite file may not persist on hosts with ephemeral storage; use a persistent disk or a managed database for a hosted version.
+Set these environment variables in the hosting provider's secret settings:
 
-The included login is suitable for a small demonstration. A public production deployment should also add login rate limiting, stronger credential storage, monitoring, backups, and a production WSGI server.
+- `NVIDIA_API_KEY`
+- `NVIDIA_MODEL`
+- `FLASK_SECRET_KEY`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `FLASK_DEBUG=false`
+- `SESSION_COOKIE_SECURE=true` when the app is served over HTTPS
+
+Never commit `.env` or include secret values in this README. Use a long, unique admin password for any public deployment. If an API key was ever placed in source code, revoke it and create a replacement.
+
+The lead database needs persistent storage. Hosting platforms with ephemeral filesystems can discard SQLite data after a restart or redeploy; attach a persistent disk or use a managed database. Chart.js loads from a CDN, so charts require network access from the browser.
+
+The included login is intended for a small project. A public production service should also use a production WSGI server and add login rate limiting, monitoring, and regular database backups.
