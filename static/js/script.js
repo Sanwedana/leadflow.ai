@@ -73,15 +73,26 @@ if (chatForm) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
       });
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          `The server returned HTTP ${response.status} instead of JSON. Check the Render runtime logs.`
+        );
+      }
       const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || `The chat request failed (HTTP ${response.status}).`);
+      }
       responseMessage.replaceChildren();
       appendAssistantContent(
         responseMessage,
         data.response || data.error || "The assistant could not respond."
       );
-      if (!response.ok) responseMessage.classList.add("error-message");
+      if (!data.response) responseMessage.classList.add("error-message");
     } catch (error) {
-      responseMessage.textContent = "Unable to connect to the assistant. Please try again.";
+      responseMessage.textContent = error instanceof TypeError
+        ? "Unable to reach the chat service. Check that the Render deployment is live."
+        : error.message || "The assistant could not respond. Please try again.";
       responseMessage.classList.add("error-message");
       console.error("Chat request failed:", error);
     } finally {
