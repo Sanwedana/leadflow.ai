@@ -1,6 +1,6 @@
 # LeadFlow AI
 
-**Live app:** _Add your deployment URL here._
+**Live app:** (https://leadflow-ai-j61y.onrender.com)
 
 LeadFlow AI captures business enquiries, answers visitor questions with NVIDIA's API, and organizes leads in a password-protected dashboard.
 
