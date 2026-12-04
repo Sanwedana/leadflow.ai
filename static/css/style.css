@@ -279,6 +279,40 @@ button:disabled {
   padding: 27px;
 }
 
+.chat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.chat-card-header h3 {
+  margin: 0;
+}
+
+.chat-expand-button {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-expand-button:hover {
+  border-color: var(--blue);
+  background: #f6f7ff;
+}
+
+.app-card.chat-expanded {
+  grid-column: 1 / -1;
+  transform: none;
+}
+
 .chat-box {
   min-height: 220px;
   max-height: 330px;
@@ -288,6 +322,30 @@ button:disabled {
   border-radius: 12px;
   padding: 15px;
   margin: 20px 0;
+}
+
+.chat-expanded .chat-box {
+  min-height: 360px;
+  max-height: 65vh;
+}
+
+.chat-box .assistant-response {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.assistant-response strong {
+  color: #1c2945;
+  font-weight: 800;
+}
+
+.assistant-response code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #e6eaff;
+  font-family: Consolas, monospace;
+  font-size: 0.92em;
 }
 
 .chat-box .bot-message {

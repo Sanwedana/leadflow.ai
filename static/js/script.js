@@ -7,6 +7,47 @@ function addChatMessage(chatBox, text, className) {
   return message;
 }
 
+function appendAssistantContent(element, content) {
+  const text = String(content ?? "").replace(/\r\n?/g, "\n");
+  const tokenPattern = /(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+`|\n)/g;
+  let cursor = 0;
+
+  for (const match of text.matchAll(tokenPattern)) {
+    const token = match[0];
+    const index = match.index;
+    if (index > cursor) {
+      element.appendChild(document.createTextNode(text.slice(cursor, index)));
+    }
+
+    if (token === "\n") {
+      element.appendChild(document.createElement("br"));
+    } else {
+      const formatted = document.createElement(
+        token.startsWith("**") ? "strong" : token.startsWith("*") ? "em" : "code"
+      );
+      formatted.textContent = token.startsWith("**")
+        ? token.slice(2, -2)
+        : token.slice(1, -1);
+      element.appendChild(formatted);
+    }
+    cursor = index + token.length;
+  }
+
+  if (cursor < text.length) {
+    element.appendChild(document.createTextNode(text.slice(cursor)));
+  }
+}
+
+const chatCard = document.getElementById("chat-card");
+const expandChatButton = document.getElementById("chat-expand");
+if (chatCard && expandChatButton) {
+  expandChatButton.addEventListener("click", () => {
+    const expanded = chatCard.classList.toggle("chat-expanded");
+    expandChatButton.setAttribute("aria-expanded", String(expanded));
+    expandChatButton.textContent = expanded ? "Restore size" : "Enlarge chat";
+  });
+}
+
 const chatForm = document.getElementById("chat-form");
 if (chatForm) {
   chatForm.addEventListener("submit", async (event) => {
@@ -20,7 +61,11 @@ if (chatForm) {
     addChatMessage(chatBox, message, "user-message");
     input.value = "";
     button.disabled = true;
-    const responseMessage = addChatMessage(chatBox, "LeadFlow AI is thinking…", "bot-message");
+    const responseMessage = addChatMessage(
+      chatBox,
+      "LeadFlow AI is thinking...",
+      "bot-message assistant-response"
+    );
 
     try {
       const response = await fetch("/chat", {
@@ -29,7 +74,11 @@ if (chatForm) {
         body: JSON.stringify({ message }),
       });
       const data = await response.json();
-      responseMessage.textContent = data.response || data.error || "The assistant could not respond.";
+      responseMessage.replaceChildren();
+      appendAssistantContent(
+        responseMessage,
+        data.response || data.error || "The assistant could not respond."
+      );
       if (!response.ok) responseMessage.classList.add("error-message");
     } catch (error) {
       responseMessage.textContent = "Unable to connect to the assistant. Please try again.";
@@ -52,7 +101,7 @@ if (leadForm) {
     const button = leadForm.querySelector("button[type='submit']");
     const lead = Object.fromEntries(formData.entries());
 
-    message.textContent = "Submitting your enquiry…";
+    message.textContent = "Submitting your enquiry...";
     message.classList.remove("error-message");
     button.disabled = true;
     try {
