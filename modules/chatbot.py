@@ -12,7 +12,9 @@ def get_ai_response(question):
 
         client = OpenAI(
             api_key=api_key,
-            base_url="https://integrate.api.nvidia.com/v1"
+            base_url="https://integrate.api.nvidia.com/v1",
+            timeout=100.0,
+            max_retries=0,
         )
 
         response = client.chat.completions.create(

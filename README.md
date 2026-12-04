@@ -79,9 +79,10 @@ Set these environment variables in the hosting provider's secret settings:
 - `ADMIN_USERNAME`
 - `ADMIN_PASSWORD`
 - `FLASK_DEBUG=false`
+- `WEB_CONCURRENCY=1` on a low-memory instance
 - `SESSION_COOKIE_SECURE=true` when the app is served over HTTPS
 
-For Render, use `pip install -r requirements.txt` as the build command and `gunicorn app:app` as the start command.
+For Render, use `pip install -r requirements.txt` as the build command and `gunicorn app:app --workers 1 --timeout 120` as the start command on a low-memory instance.
 
 Never commit `.env` or include secret values in this README. Use a long, unique admin password for any public deployment. If an API key was ever placed in source code, revoke it and create a replacement.
 
